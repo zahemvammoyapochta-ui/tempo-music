@@ -1,0 +1,61 @@
+name: Build unsigned IPA
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+      packages: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Node.js dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install CocoaPods
+        run: |
+          which pod || sudo gem install cocoapods --no-document
+          pod repo update
+
+      - name: Sync iOS project with Capacitor
+        run: npx cap sync ios
+
+      - name: Build Xcode project (unsigned)
+        run: |
+          xcodebuild -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/dd/Products/Release-iphoneos/App.app Payload/App.app
+          zip -r Tempo-unsigned.ipa Payload
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tempo-unsigned-ipa
+          path: Tempo-unsigned.ipa
+
+      - name: Create or update GitHub Release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: v1.0.0
+          name: Tempo 1.0.0 (unsigned IPA)
+          files: |
+            Tempo-unsigned.ipa
+          token: ${{ github.token }}
+          draft: false
+          prerelease: false
