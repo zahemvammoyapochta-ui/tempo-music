@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-surface="glass" data-radius="round" data-uiscale="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Темп">
+  <meta name="theme-color" content="#0E0C1A" id="meta-theme-color">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <title>Темп — музыка и скорость</title>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <header class="topbar" id="topbar">
+      <div class="topbar-title-wrap">
+        <div class="brand-sub" id="brand-sub">Музыка в твоём темпе</div>
+        <h1 id="screen-title">Музыка</h1>
+      </div>
+      <div class="topbar-actions" id="topbar-actions"></div>
+    </header>
+
+    <main class="content" id="content">
+      <section class="tab-panel active" id="tab-library"></section>
+      <section class="tab-panel" id="tab-services"></section>
+      <section class="tab-panel" id="tab-radio"></section>
+      <section class="tab-panel" id="tab-studio"></section>
+      <section class="tab-panel" id="tab-style"></section>
+    </main>
+
+    <div class="mini-player hidden" id="mini-player">
+      <div class="mini-progress"><div id="mini-progress-bar"></div></div>
+      <div class="mini-inner" id="mini-open">
+        <div class="cover-box mini-cover-box" id="mini-cover-box"></div>
+        <div class="mini-info">
+          <div id="mini-title" class="mini-title">—</div>
+          <div id="mini-artist" class="mini-artist"></div>
+        </div>
+      </div>
+      <div class="mini-rate-wrap" id="mini-rate-wrap"><span class="rate-pill" id="mini-rate">1×</span></div>
+      <div class="mini-btns">
+        <button class="icon-btn" id="mini-prev" aria-label="Предыдущий"></button>
+        <button class="icon-btn mini-play" id="mini-play" aria-label="Играть или пауза"></button>
+        <button class="icon-btn" id="mini-next" aria-label="Следующий"></button>
+      </div>
+    </div>
+
+    <nav class="tabbar" id="tabbar">
+      <button class="tab-btn active" data-tab="library"><span class="tab-ic"></span><span>Музыка</span></button>
+      <button class="tab-btn" data-tab="services"><span class="tab-ic"></span><span>Сервисы</span></button>
+      <button class="tab-btn" data-tab="radio"><span class="tab-ic"></span><span>Радио</span></button>
+      <button class="tab-btn" data-tab="studio"><span class="tab-ic"></span><span>Студия</span></button>
+      <button class="tab-btn" data-tab="style"><span class="tab-ic"></span><span>Стиль</span></button>
+    </nav>
+  </div>
+
+  <div class="player-sheet" id="player-sheet" aria-hidden="true">
+    <div class="sheet-bg" id="sheet-bg"></div>
+    <div class="sheet-inner">
+      <div class="sheet-handle-zone" id="sheet-handle-zone"><div class="sheet-handle"></div></div>
+      <div class="sheet-top">
+        <button class="icon-btn" id="sheet-close" aria-label="Свернуть плеер"></button>
+        <div class="seg-control" id="sheet-seg">
+          <button class="seg-btn active" data-pane="main">Плеер</button>
+          <button class="seg-btn" data-pane="sound">Звук</button>
+          <button class="seg-btn" data-pane="queue">Очередь</button>
+        </div>
+        <button class="icon-btn" id="sheet-menu" aria-label="Действия с треком"></button>
+      </div>
+
+      <div class="sheet-body" id="sheet-body">
+        <div class="sheet-pane active" id="pane-main">
+          <div class="art-stage" id="art-stage">
+            <canvas id="ring-viz" class="ring-viz"></canvas>
+            <div class="art-frame" id="art-frame"><div id="full-cover-box" class="full-cover-box"></div></div>
+          </div>
+          <canvas id="bar-viz" class="bar-viz"></canvas>
+          <div class="track-head">
+            <div class="track-head-text">
+              <div id="full-title" class="full-title">—</div>
+              <div id="full-artist" class="full-artist"></div>
+            </div>
+            <button class="icon-btn like-btn" id="full-like" aria-label="В избранное"></button>
+          </div>
+
+          <div class="seek-wrap">
+            <div class="seek-bar-wrap">
+              <input type="range" id="seek-bar" class="range" min="0" max="1000" value="0" step="1">
+              <div class="ab-zone hidden" id="ab-zone"></div>
+            </div>
+            <div class="seek-times">
+              <span id="time-cur">0:00</span>
+              <button class="live-badge hidden" id="live-badge">LIVE · В эфир</button>
+              <span id="time-rem">0:00</span>
+            </div>
+          </div>
+
+          <div class="transport">
+            <button class="icon-btn transport-side" id="btn-shuffle" aria-label="Перемешать"></button>
+            <button class="icon-btn transport-big" id="btn-prev" aria-label="Предыдущий"></button>
+            <button class="play-big" id="btn-play" aria-label="Играть"></button>
+            <button class="icon-btn transport-big" id="btn-next" aria-label="Следующий"></button>
+            <button class="icon-btn transport-side" id="btn-repeat" aria-label="Повтор"></button>
+          </div>
+
+          <div class="quick-row">
+            <button class="chip-btn" id="btn-seek-back">−10с</button>
+            <button class="chip-btn" id="btn-ab">A–B</button>
+            <button class="chip-btn rate-chip accent-chip" id="btn-rate-quick">1.00×</button>
+            <button class="chip-btn" id="btn-sleep">Таймер</button>
+            <button class="chip-btn" id="btn-seek-fwd">+10с</button>
+          </div>
+          <div class="ab-status hidden" id="ab-status"></div>
+          <div class="fx-status-line" id="fx-status-line"></div>
+        </div>
+
+        <div class="sheet-pane" id="pane-sound"><div id="sheet-sound-content"></div></div>
+        <div class="sheet-pane" id="pane-queue"><div id="queue-content"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <div class="modal-card" id="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-handle"></div>
+      <div class="modal-head">
+        <h3 id="modal-title"></h3>
+        <button class="icon-btn" id="modal-close" aria-label="Закрыть"></button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="import-banner hidden" id="import-banner">
+    <div class="spinner"></div>
+    <span id="import-text">Импорт…</span>
+  </div>
+  <div class="toast hidden" id="toast"></div>
+  <input type="file" id="file-input" accept="audio/*,.mp3,.m4a,.aac,.flac,.wav,.ogg,.opus,.aiff" multiple hidden>
+
+  <script src="js/icons.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/metadata.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/radio.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/ui-parts.js"></script>
+  <script src="js/app-core.js"></script>
+  <script src="js/app-player.js"></script>
+  <script src="js/app-library-services.js"></script>
+  <script src="js/app-radio-studio-style.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "tempo-music",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tempo - native iOS music player with speed, EQ, reverb and customization",
+  "dependencies": {
+    "@capacitor/core": "6.2.4",
+    "@capacitor/ios": "6.2.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.4"
+  }
+}

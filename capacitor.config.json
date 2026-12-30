@@ -1,0 +1,12 @@
+{
+  "appId": "ru.tempo.music",
+  "appName": "Темп",
+  "webDir": "www",
+  "backgroundColor": "#0E0C1A",
+  "ios": {
+    "contentInset": "never",
+    "allowsLinkPreview": false,
+    "scrollEnabled": false,
+    "backgroundColor": "#0E0C1A"
+  }
+}
