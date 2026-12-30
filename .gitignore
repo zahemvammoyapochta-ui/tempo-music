@@ -1,0 +1,14 @@
+# Ignore Node modules (symlink locally, but not commit)
+node_modules
+# Ignore build outputs
+build/
+# Ignore Capacitor synced public folder
+ios/App/App/public/
+# Ignore IPA files
+*.ipa
+# Ignore CocoaPods
+ios/App/Pods/
+# Ignore Xcodederived data
+ios/App/Build/
+# Ignore OS X .DS_Store
+.DS_Store
